@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Home | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+    <div class="heading">
+        <div><h1>Student dashboard</h1><p class="muted">Welcome, <span th:text="${session.fullName}"></span>.</p></div>
+        <span class="count"><strong th:text="${tickets.size()}">0</strong> open reports</span>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="columns">
+        <section class="panel">
+            <h2>Report an issue</h2>
+            <form th:action="@{/student/submit}" method="post">
+                <input type="hidden" name="csrf" th:value="${session.csrf}">
+                <label for="title">Issue title</label>
+                <input id="title" name="title" placeholder="e.g. Broken projector" th:value="${title}" required maxlength="60">
+                <label for="location">Campus location</label>
+                <input id="location" name="location" placeholder="e.g. Building B, Room 204" th:value="${location}" required maxlength="60">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" required maxlength="250" th:text="${description}"></textarea>
+                <button class="wide" type="submit">Submit report</button>
+            </form>
+        </section>
+        <section class="panel">
+            <h2>My open reports</h2>
+            <p class="muted" th:if="${tickets.isEmpty()}">No open reports yet.</p>
+            <article class="ticket" th:each="ticket : ${tickets}">
+                <span class="status open">OPEN</span>
+                <h3 th:text="${ticket.title}"></h3>
+                <p class="muted" th:text="${ticket.location}"></p>
+                <p th:text="${ticket.description}"></p>
+                <small th:text="${#temporals.format(ticket.submittedAt, 'dd MMM yyyy, HH:mm')}"></small>
+            </article>
+            <a th:href="@{/student/history}">View report history</a>
+        </section>
+    </div>
+</main>
+</body>
+</html>

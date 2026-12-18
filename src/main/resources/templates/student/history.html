@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Report History | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+    <h1>My report history</h1>
+    <p class="muted">Every issue you submitted, including completed work.</p>
+    <section class="panel">
+        <p th:if="${tickets.isEmpty()}" class="muted">No reports submitted yet.</p>
+        <article class="ticket" th:each="ticket : ${tickets}">
+            <span class="status" th:classappend="${ticket.status == 'RESOLVED' ? 'resolved' : 'open'}" th:text="${ticket.status}"></span>
+            <h3 th:text="${ticket.title}"></h3>
+            <p class="muted" th:text="${ticket.location}"></p>
+            <p th:text="${ticket.description}"></p>
+            <small>Submitted: <span th:text="${#temporals.format(ticket.submittedAt, 'dd MMM yyyy, HH:mm')}"></span></small>
+            <p th:if="${ticket.resolvedAt != null}"><small>Resolved: <span th:text="${#temporals.format(ticket.resolvedAt, 'dd MMM yyyy, HH:mm')}"></span> by <span th:text="${ticket.resolver.fullName}"></span></small></p>
+        </article>
+    </section>
+</main>
+</body>
+</html>

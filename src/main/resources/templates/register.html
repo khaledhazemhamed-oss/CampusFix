@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar"><div class="nav-inner"><a class="brand" th:href="@{/}">Campus<span>Fix</span></a></div></header>
+<main class="auth">
+    <section class="panel">
+        <h1>Create a student account</h1>
+        <div th:replace="~{fragments :: messages}"></div>
+        <form th:action="@{/register}" method="post">
+            <input type="hidden" name="csrf" th:value="${session.csrf}">
+            <label for="name">Full name</label>
+            <input id="name" name="name" th:value="${name}" required minlength="2" maxlength="50" autocomplete="name">
+            <label for="username">Username</label>
+            <input id="username" name="username" th:value="${username}" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required minlength="8" maxlength="40" autocomplete="new-password">
+            <small>Use 8–40 printable characters, without spaces.</small>
+            <button class="wide" type="submit">Register</button>
+        </form>
+        <p>Already registered? <a th:href="@{/login}">Log in</a></p>
+    </section>
+</main>
+</body>
+</html>

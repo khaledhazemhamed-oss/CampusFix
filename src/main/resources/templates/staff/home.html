@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Staff Home | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+    <div class="heading">
+        <div><h1>Maintenance dashboard</h1><p class="muted">Review reports from students and mark completed work as resolved.</p></div>
+        <span class="count"><strong th:text="${tickets.size()}">0</strong> open reports</span>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section class="panel">
+        <h2>Open reports</h2>
+        <p class="muted" th:if="${tickets.isEmpty()}">No pending maintenance reports.</p>
+        <article class="ticket staff-ticket" th:each="ticket : ${tickets}">
+            <div>
+                <span class="status open">OPEN</span>
+                <h3 th:text="${ticket.title}"></h3>
+                <p class="muted"><span th:text="${ticket.location}"></span> · Reported by <span th:text="${ticket.reporter.fullName}"></span></p>
+                <p th:text="${ticket.description}"></p>
+                <small th:text="${#temporals.format(ticket.submittedAt, 'dd MMM yyyy, HH:mm')}"></small>
+            </div>
+            <form th:action="@{/staff/resolve/{id}(id=${ticket.id})}" method="post">
+                <input type="hidden" name="csrf" th:value="${session.csrf}">
+                <button type="submit">Mark resolved</button>
+            </form>
+        </article>
+    </section>
+</main>
+</body>
+</html>

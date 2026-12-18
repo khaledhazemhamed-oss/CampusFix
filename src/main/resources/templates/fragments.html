@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<header th:fragment="nav" class="topbar">
+    <div class="nav-inner">
+        <a class="brand" th:href="@{/}">Campus<span>Fix</span></a>
+        <nav th:if="${session.role == 'STUDENT'}">
+            <a th:href="@{/student/home}">Home</a>
+            <a th:href="@{/student/history}">History</a>
+            <a th:href="@{/student/profile}">Profile</a>
+        </nav>
+        <nav th:if="${session.role == 'STAFF'}">
+            <a th:href="@{/staff/home}">Open reports</a>
+            <a th:href="@{/staff/history}">History</a>
+            <a th:href="@{/staff/profile}">Profile</a>
+        </nav>
+        <form th:if="${session.role != null}" th:action="@{/logout}" method="post">
+            <input type="hidden" name="csrf" th:value="${session.csrf}">
+            <button class="secondary" type="submit">Log out</button>
+        </form>
+    </div>
+</header>
+<div th:fragment="messages">
+    <p class="message" th:if="${message}" th:text="${message}"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+</div>
+</body>
+</html>

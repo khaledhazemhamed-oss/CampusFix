@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Profile | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+    <h1>Student profile</h1>
+    <section class="panel profile">
+        <h2 th:text="${account.fullName}"></h2>
+        <span class="status">STUDENT</span>
+        <dl><dt>Username</dt><dd th:text="${account.username}"></dd>
+            <dt>Reports submitted</dt><dd th:text="${reportCount}"></dd></dl>
+        <a th:href="@{/student/history}">My report history</a>
+    </section>
+</main>
+</body>
+</html>
